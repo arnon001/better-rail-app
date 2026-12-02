@@ -131,6 +131,10 @@ export const config = {
   get siriCarrySeconds() {
     return num("SIRI_CARRY_SECONDS", 86_400)
   },
+  /** An arrival at most this many minutes late counts as on time in the punctuality stats. */
+  get punctualityOnTimeMinutes() {
+    return num("PUNCTUALITY_ON_TIME_MINUTES", 5)
+  },
 
   // --- ingest / fares ---------------------------------------------------------
   /** Bearer token the ingest container and `bun run rail:pull` present to the /internal routes. */

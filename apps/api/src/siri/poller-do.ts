@@ -31,6 +31,7 @@ import {
   visitServiceDate,
 } from "./correlate"
 import { recordObservedPlatforms } from "./platform-store"
+import { departedStops, recordPunctuality } from "./punctuality-store"
 import { MatchedVisit, buildSnapshot } from "./snapshot"
 import { NormalizedVisit, SiriSnapshot, UnmatchedSample } from "./types"
 
@@ -283,7 +284,8 @@ export class SiriPollerDO extends DurableObject<Env> {
       this.lastSnapshot = await this.getSnapshot()
       this.snapshotSeeded = true
     }
-    const snapshot = buildSnapshot(matched, feed.feedId, naiveNowMs(), this.lastSnapshot)
+    const previousSnapshot = this.lastSnapshot
+    const snapshot = buildSnapshot(matched, feed.feedId, naiveNowMs(), previousSnapshot)
     await this.writeStamped(SNAPSHOT_KEY, snapshot, SNAPSHOT_TTL_MS)
     this.lastSnapshot = snapshot
     await this.writeStamped(UNMATCHED_KEY, unmatched, DEBUG_TTL_MS)
@@ -295,6 +297,12 @@ export class SiriPollerDO extends DurableObject<Env> {
       matched
         .filter((m) => m.platform !== undefined)
         .map((m) => ({ trainNumber: m.tripRef.trainNumber, railId: m.railId, platform: m.platform! })),
+    )
+
+    // Add the stops trains left this cycle into the monthly punctuality totals.
+    const punctualityRecorded = await recordPunctuality(
+      departedStops(snapshot, previousSnapshot),
+      config.punctualityOnTimeMinutes,
     )
 
     const unmatchedTotal = Object.values(counters.unmatchedByReason).reduce((a, b) => a + b, 0)
@@ -310,6 +318,7 @@ export class SiriPollerDO extends DurableObject<Env> {
       trainsTracked: Object.keys(snapshot.trains).length,
       endedTrainsCarried: Object.values(snapshot.trains).filter((t) => t.ended).length,
       platformsRecorded,
+      punctualityRecorded,
       topDelays: topDelays(snapshot),
       ...counters,
     }
