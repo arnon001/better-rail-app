@@ -132,6 +132,10 @@ export const en: Record<TranslationKey, string> = {
   "details.onTime": "On time",
   "details.minutes": "min",
   "details.openInApp": "Open in the app",
+  "details.punctualityLate": "Usually arrives {minutes} min late",
+  "details.punctualityOnTime": "Usually arrives on time",
+  "details.punctualityCounts": "Recently on time {onTime} times, late {late} times",
+  "details.punctualityEstimatedArrival": "Expected arrival based on past rides: {time}",
 
   "stations.stationTitle": "{station} train station",
 

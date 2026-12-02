@@ -128,6 +128,10 @@ export const he = {
   "details.onTime": "בזמן",
   "details.minutes": "דק׳",
   "details.openInApp": "פתיחה באפליקציה",
+  "details.punctualityLate": "בדרך כלל מגיעה באיחור של {minutes} דק׳",
+  "details.punctualityOnTime": "בדרך כלל מגיעה בזמן",
+  "details.punctualityCounts": "לאחרונה הגיעה בזמן {onTime} פעמים, ובאיחור {late} פעמים",
+  "details.punctualityEstimatedArrival": "הגעה משוערת לפי נסיעות קודמות: {time}",
 
   "stations.stationTitle": "תחנת רכבת {station}",
 
