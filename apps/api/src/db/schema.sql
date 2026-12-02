@@ -101,3 +101,23 @@ CREATE TABLE IF NOT EXISTS train_platforms (
   updated_at   TEXT    NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%fZ', 'now')),
   PRIMARY KEY (train_number, rail_id)
 );
+
+-- Punctuality history, one row per (month, train, station). The SIRI poller adds
+-- each stop's final observation once the train has left it (siri/punctuality-store.ts),
+-- so the table holds running monthly totals instead of one row per ride: about
+-- 7-8k rows a month for the whole network. Averages are the sums divided by
+-- samples. NOT feed-scoped, and never pruned by the ingest.
+CREATE TABLE IF NOT EXISTS train_punctuality_monthly (
+  month           TEXT    NOT NULL,            -- service date's month, "YYYY-MM"
+  train_number    INTEGER NOT NULL,
+  rail_id         INTEGER NOT NULL,            -- 3700-style id
+  samples         INTEGER NOT NULL DEFAULT 0,  -- arrivals with a usable delay
+  on_time         INTEGER NOT NULL DEFAULT 0,  -- of those, late by at most PUNCTUALITY_ON_TIME_MINUTES
+  delay_sum_min   INTEGER NOT NULL DEFAULT 0,  -- sum of minutes late (early counts as 0)
+  max_delay_min   INTEGER NOT NULL DEFAULT 0,
+  arrival_sum_sec INTEGER NOT NULL DEFAULT 0,  -- sum of actual arrivals, seconds from service-day midnight
+  cancelled       INTEGER NOT NULL DEFAULT 0,  -- calls reported cancelled
+  updated_at      TEXT    NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%fZ', 'now')),
+  PRIMARY KEY (month, train_number, rail_id)
+);
+CREATE INDEX IF NOT EXISTS punctuality_station_idx ON train_punctuality_monthly (rail_id, month);

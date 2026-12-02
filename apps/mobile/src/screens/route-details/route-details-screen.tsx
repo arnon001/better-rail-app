@@ -22,6 +22,7 @@ import {
   RouteStopCard,
   StartRideButton,
   TrainInfoButton,
+  TrainPunctualityNote,
   VoucherButton,
 } from "./components"
 
@@ -260,6 +261,11 @@ export function RouteDetailsScreen({ screenName = "routeDetails" }: { screenName
                       platform={train.destinationPlatform}
                       platformChanged={train.destinationPlatformChanged}
                     />
+                    <TrainPunctualityNote
+                      trainNumber={train.trainNumber}
+                      stationId={train.destinationStationId}
+                      scheduledArrival={train.arrivalTime}
+                    />
 
                     {/* Stations after destination */}
                     {allRouteStations.slice(destinationIndex + 1).map((station, idx, arr) => {
@@ -339,6 +345,11 @@ export function RouteDetailsScreen({ screenName = "routeDetails" }: { screenName
                     delayedTime={calculateDelayedTime(train.arrivalTime, train.delay)}
                     platform={train.destinationPlatform}
                     platformChanged={train.destinationPlatformChanged}
+                  />
+                  <TrainPunctualityNote
+                    trainNumber={train.trainNumber}
+                    stationId={train.destinationStationId}
+                    scheduledArrival={train.arrivalTime}
                   />
 
                   {routeItem.isExchange && routeItem.trains.length - 1 !== index && (

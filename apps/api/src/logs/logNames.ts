@@ -130,6 +130,10 @@ export const logNames = {
   platforms: {
     writeFailed: "Failed to record SIRI-observed platforms",
   },
+  punctuality: {
+    writeFailed: "Failed to record monthly punctuality",
+    readFailed: "Failed to read monthly punctuality",
+  },
   siri: {
     started: "SIRI poller started",
     disabled: "SIRI poller disabled (SIRI_URL / SIRI_KEY not set)",

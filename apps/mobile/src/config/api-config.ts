@@ -18,6 +18,7 @@ export const serverBaseURL =
 export const API_CONFIG = {
   RAIL_API: `${serverBaseURL}/rail-api`,
   FARES: `${serverBaseURL}/fares`,
+  PUNCTUALITY: `${serverBaseURL}/punctuality`,
 }
 
 // Israel Rail's own API, called directly for Jerusalem vouchers. The key is the one rail.co.il ships publicly.
