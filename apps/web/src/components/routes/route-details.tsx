@@ -20,6 +20,7 @@ import { useLocale, useT } from "@/i18n"
 import { cn } from "@/lib/cn"
 import { CancelledBadge, DelayBadge, useChangesText } from "./route-badges"
 import { RouteActions } from "./route-actions"
+import { PunctualityNote } from "./punctuality-note"
 import { Tooltip } from "../tooltip"
 
 const SAFE_CHANGE_MINUTES = 3
@@ -232,6 +233,14 @@ function TrainSegment({ train, next, showFullRoute }: { train: Train; next?: Tra
           />
         ))}
       </ol>
+
+      {!train.isCancelled && (
+        <PunctualityNote
+          trainNumber={train.trainNumber}
+          stationId={train.destinationStationId}
+          scheduledArrival={train.arrivalTime}
+        />
+      )}
 
       {next && <ExchangeBlock first={train} second={next} />}
     </div>
